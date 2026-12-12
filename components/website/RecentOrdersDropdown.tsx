@@ -21,6 +21,7 @@ function statusColour(status: string): string {
   if (s === 'pending')                           return 'bg-amber-100 text-amber-700'
   if (s === 'accepted' || s === 'confirmed')     return 'bg-green-100 text-green-700'
   if (s === 'preparing')                         return 'bg-orange-100 text-orange-700'
+  if (s === 'ready_for_pickup')                  return 'bg-violet-100 text-violet-700'
   if (s === 'out_for_delivery' ||
       s === 'out-for-delivery')                  return 'bg-blue-100 text-blue-700'
   if (s === 'completed' || s === 'delivered')    return 'bg-emerald-100 text-emerald-700'
@@ -34,6 +35,7 @@ function statusLabel(status: string): string {
   if (s === 'pending')                          return 'Pending'
   if (s === 'accepted' || s === 'confirmed')    return 'Accepted'
   if (s === 'preparing')                        return 'Preparing'
+  if (s === 'ready_for_pickup')                 return 'Ready For Pickup'
   if (s === 'out_for_delivery' ||
       s === 'out-for-delivery')                 return 'Out For Delivery'
   if (s === 'completed' || s === 'delivered')   return 'Completed'

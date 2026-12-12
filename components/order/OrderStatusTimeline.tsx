@@ -50,6 +50,7 @@ function normalizeStatus(raw: OrderStatus): StepKey | 'cancelled' {
       return 'preparing'
     case 'out_for_delivery':
     case 'out-for-delivery':
+    case 'ready_for_pickup': // pickup orders: same step, its own label (see isReadyForPickup)
       return 'out_for_delivery'
     case 'completed':
     case 'delivered':
@@ -58,6 +59,9 @@ function normalizeStatus(raw: OrderStatus): StepKey | 'cancelled' {
       return 'pending'
   }
 }
+
+const isReadyForPickup = (raw: OrderStatus) =>
+  (raw || '').toLowerCase().trim().replace(/\s+/g, '_') === 'ready_for_pickup'
 
 function getStepsFromStatus(
   status: OrderStatus,
@@ -76,7 +80,7 @@ function getStepsFromStatus(
     pending:          'Order placed — waiting for confirmation',
     accepted:         'Order accepted',
     preparing:        'Preparing your order',
-    out_for_delivery: 'Out for delivery',
+    out_for_delivery: isReadyForPickup(status) ? 'Ready for pickup' : 'Out for delivery',
     completed:        'Order completed',
   }
 
@@ -260,6 +264,7 @@ export function ApprovalBanner({
   const heading =
     normalized === 'accepted'         ? 'Good news!'
     : normalized === 'preparing'        ? 'Your order is being prepared'
+    : isReadyForPickup(status)          ? 'Your order is ready for pickup!'
     : normalized === 'out_for_delivery' ? 'Your order is on its way!'
     : normalized === 'completed'        ? 'Order completed'
     : 'Order update'
@@ -284,6 +289,8 @@ export function ApprovalBanner({
       </>
     ) : normalized === 'preparing' ? (
       <>Our kitchen is currently preparing your delicious order.</>
+    ) : isReadyForPickup(status) ? (
+      <>Your order is packed and waiting for you at the branch.</>
     ) : normalized === 'out_for_delivery' ? (
       <>Your rider is on the way. Get ready to enjoy your meal!</>
     ) : normalized === 'completed' ? (

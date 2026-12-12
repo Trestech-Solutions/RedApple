@@ -66,6 +66,7 @@ function statusLabel(status: string): string {
   if (s === 'pending')                                      return 'Pending'
   if (s === 'accepted' || s === 'confirmed')                return 'Accepted'
   if (s === 'preparing')                                    return 'Preparing'
+  if (s === 'ready_for_pickup')                             return 'Ready For Pickup'
   if (s === 'out_for_delivery' || s === 'out-for-delivery') return 'Out For Delivery'
   if (s === 'completed' || s === 'delivered')               return 'Completed'
   if (s === 'cancelled' || s === 'canceled' || s === 'cancel' || s === 'rejected') return 'Cancelled'

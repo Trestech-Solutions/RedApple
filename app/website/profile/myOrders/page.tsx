@@ -34,6 +34,7 @@ function statusClasses(status: string): { pill: string; dot: string } {
   if (s === 'pending')                                     return { pill: 'bg-amber-100  text-amber-700',   dot: 'bg-amber-400'   }
   if (s === 'accepted'  || s === 'confirmed')              return { pill: 'bg-green-100  text-green-700',   dot: 'bg-green-500'   }
   if (s === 'preparing')                                   return { pill: 'bg-orange-100 text-orange-700',  dot: 'bg-orange-500'  }
+  if (s === 'ready_for_pickup')                            return { pill: 'bg-violet-100 text-violet-700',  dot: 'bg-violet-500'  }
   if (s === 'out_for_delivery' || s === 'out-for-delivery') return { pill: 'bg-blue-100   text-blue-700',    dot: 'bg-blue-500'    }
   if (s === 'completed' || s === 'delivered')              return { pill: 'bg-emerald-100 text-emerald-700', dot: 'bg-emerald-500' }
   if (s === 'cancelled' || s === 'canceled' || s === 'cancel' || s === 'rejected') return { pill: 'bg-red-100 text-red-700',  dot: 'bg-red-500'     }
@@ -45,6 +46,7 @@ function statusLabel(status: string): string {
   if (s === 'pending')                                      return 'Pending'
   if (s === 'accepted' || s === 'confirmed')                return 'Accepted'
   if (s === 'preparing')                                    return 'Preparing'
+  if (s === 'ready_for_pickup')                             return 'Ready For Pickup'
   if (s === 'out_for_delivery' || s === 'out-for-delivery') return 'Out For Delivery'
   if (s === 'completed' || s === 'delivered')               return 'Completed'
   if (s === 'cancelled' || s === 'canceled' || s === 'cancel' || s === 'rejected') return 'Cancelled'
